@@ -109,14 +109,38 @@
         }
         /* Mala scales down on small screens (82vw) but never past 320px; beads & button track it via %. */
         .mala-canvas-space { position: relative; width: min(320px, 82vw); height: min(320px, 82vw); display: flex; align-items: center; justify-content: center; margin: 0.75rem 0; }
-        .beads-circle-hull { position: absolute; width: 100%; height: 100%; top: 0; left: 0; border-radius: 50%; pointer-events: none; }
-        .bead {
-            position: absolute; width: 7.5px; height: 7.5px; background-color: var(--bead-off);
-            border: 1px solid var(--bead-border); border-radius: 50%; top: 50%; left: 50%;
-            margin-top: -3.75px; margin-left: -3.75px; transform-origin: center center;
-            transition: background-color 0.15s, transform 0.15s, box-shadow 0.15s;
+        .beads-circle-hull { position: absolute; width: 100%; height: 100%; top: 0; left: 0; border-radius: 50%; pointer-events: none; transition: transform 0.3s ease-out; }
+        @media (prefers-reduced-motion: reduce) { .beads-circle-hull { transition: none; } }
+        /* Mala complete: the whole ring glows and pulses once. */
+        .mala-canvas-space.mala-done::before {
+            content: ''; position: absolute; inset: -4%; border-radius: 50%; pointer-events: none;
+            border: 3px solid var(--primary); opacity: 0; animation: malaDone 1.2s ease-out;
         }
-        .bead.active { background-color: var(--bead-on); border-color: var(--bead-on); transform: scale(1.5); box-shadow: 0 0 6px var(--bead-glow); z-index: 2; }
+        /* Bead styles (data-bead on <body>). Rudraksha: brown seed with radial mukhi grooves. */
+        body { --bead-bg: #7a4a2a; --bead-bd: #4a2a14; --bead-img: repeating-conic-gradient(rgba(40, 20, 8, 0.55) 0deg 12deg, transparent 12deg 60deg); }
+        body[data-bead="tulsi"]     { --bead-bg: #d6bd85; --bead-bd: #9c7f45; --bead-img: none; }
+        body[data-bead="chandan"]   { --bead-bg: #c4874a; --bead-bd: #85562a; --bead-img: none; }
+        body[data-bead="sphatik"]   { --bead-bg: #e6eef6; --bead-bd: #8fa6bd; --bead-img: none; }
+        body[data-bead="karungali"] { --bead-bg: #2b2320; --bead-bd: #0d0907; --bead-img: none; }
+        body[data-bead="kamalgatta"] { --bead-bg: #3a2b22; --bead-bd: #1a110b; --bead-img: radial-gradient(circle at 50% 50%, #8a6a4f 0 18%, transparent 22%); }
+        body[data-bead="haldi"]     { --bead-bg: #c98f1c; --bead-bd: #8a5d0c; --bead-img: repeating-conic-gradient(rgba(110, 65, 5, 0.5) 0deg 8deg, transparent 8deg 40deg); }
+        body[data-bead="vaijanti"]  { --bead-bg: #8d9196; --bead-bd: #4f5358; --bead-img: linear-gradient(90deg, transparent 44%, rgba(40, 42, 46, 0.6) 44% 56%, transparent 56%); }
+        body[data-bead="classic"]   { --bead-bg: var(--primary); --bead-bd: var(--primary); --bead-img: none; }
+        .bead-pick { display: flex; flex-wrap: wrap; max-width: 15rem; gap: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+        .bead-pick .accent-dot { border: 2px solid var(--bd); }
+        .mala-canvas-space.mala-done .bead { animation: beadGlow 1.2s ease-out; }
+        @keyframes malaDone { 0% { transform: scale(0.9); opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
+        @keyframes beadGlow { 30% { box-shadow: 0 0 10px var(--primary); border-color: var(--primary); } }
+        @media (prefers-reduced-motion: reduce) { .mala-canvas-space.mala-done::before, .mala-canvas-space.mala-done .bead { animation: none; } }
+        .bead {
+            position: absolute; width: 8px; height: 8px; background-color: var(--bead-bg);
+            background-image: var(--bead-img, none);
+            border: 1px solid var(--bead-bd); border-radius: 50%; top: 50%; left: 50%;
+            margin-top: -4px; margin-left: -4px; transform-origin: center center;
+            transition: opacity 0.15s, box-shadow 0.15s;
+        }
+        /* Uncounted beads are faded; counted ones show the full rudraksha. */
+        .bead:not(.active) { opacity: 0.35; }
         .tap-btn {
             position: relative; z-index: 10; width: 73.75%; height: 73.75%; border-radius: 50%; overflow: hidden;
             background: linear-gradient(135deg, var(--grad-top), var(--primary)); border: 8px solid var(--primary-light);
@@ -189,7 +213,7 @@
         .chart-types button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     </style>
 </head>
-<body x-data="app()" x-init="init()" :class="dark ? 'dark-mode' : ''" :data-accent="accent">
+<body x-data="app()" x-init="init()" :class="dark ? 'dark-mode' : ''" :data-accent="accent" :data-bead="bead">
 
     <!-- ===================== AUTH VIEW ===================== -->
     <div x-cloak x-show="view==='auth'" class="min-h-screen w-full flex flex-col items-center justify-center p-6"
@@ -254,10 +278,19 @@
                         <button class="hdr-btn" @click="showAccents=!showAccents" :title="t('accentColor')" :aria-label="t('accentColor')">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.3" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1.3" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1.3" fill="currentColor"/><path d="M12 2a10 10 0 1 0 0 20 2.5 2.5 0 0 0 2-4 2.5 2.5 0 0 1 2-4h2a4 4 0 0 0 4-4 10 10 0 0 0-10-8z"/></svg>
                         </button>
-                        <div class="accent-pop" x-show="showAccents" x-cloak>
-                            <template x-for="(hex, name) in accents" :key="name">
-                                <button class="accent-dot" :class="accent===name ? 'sel' : ''" :style="'background:'+hex" @click="setAccent(name)" :aria-label="name"></button>
-                            </template>
+                        <div class="accent-pop" x-show="showAccents" x-cloak style="flex-direction: column;">
+                            <div style="display: flex; gap: 0.5rem;">
+                                <template x-for="(hex, name) in accents" :key="name">
+                                    <button class="accent-dot" :class="accent===name ? 'sel' : ''" :style="'background:'+hex" @click="setAccent(name)" :aria-label="name"></button>
+                                </template>
+                            </div>
+                            <div class="bead-pick">
+                                <template x-for="b in beadStyles" :key="b.id">
+                                    <button class="accent-dot" :class="bead===b.id ? 'sel' : ''" :data-bead-swatch="b.id"
+                                            :style="'background:' + b.bg + (b.img ? ';background-image:' + b.img : '') + ';--bd:' + b.bd"
+                                            @click="setBead(b.id)" :title="t('bead_' + b.id)" :aria-label="t('bead_' + b.id)"></button>
+                                </template>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -425,6 +458,16 @@
         dark: localStorage.getItem('nj_d') === 'true',
         accent: localStorage.getItem('nj_accent') || 'orange',
         showAccents: false,
+        bead: localStorage.getItem('nj_bead') || 'rudraksha',
+        beadStyles: [
+          { id: 'rudraksha', bg: '#7a4a2a', bd: '#4a2a14', img: 'repeating-conic-gradient(rgba(40,20,8,.55) 0deg 12deg,transparent 12deg 60deg)' },
+          { id: 'kamalgatta', bg: '#3a2b22', bd: '#1a110b', img: 'radial-gradient(circle,#8a6a4f 0 18%,transparent 22%)' },
+          { id: 'haldi', bg: '#c98f1c', bd: '#8a5d0c', img: 'repeating-conic-gradient(rgba(110,65,5,.5) 0deg 8deg,transparent 8deg 40deg)' },
+          { id: 'vaijanti', bg: '#8d9196', bd: '#4f5358', img: 'linear-gradient(90deg,transparent 44%,rgba(40,42,46,.6) 44% 56%,transparent 56%)' },
+          { id: 'tulsi', bg: '#d6bd85', bd: '#9c7f45' },
+          { id: 'chandan', bg: '#c4874a', bd: '#85562a' }, { id: 'sphatik', bg: '#e6eef6', bd: '#8fa6bd' },
+          { id: 'karungali', bg: '#2b2320', bd: '#0d0907' }, { id: 'classic', bg: 'var(--primary)', bd: 'var(--primary)' }
+        ],
         accents: { orange:'#ea580c', blue:'#1d4ed8', green:'#047857', purple:'#6d28d9', rose:'#9f1239', gold:'#a16207', teal:'#0f766e' },
         token: localStorage.getItem('nj_token') || '',
         username: '', password: '', authError: '',
@@ -456,6 +499,7 @@
         setLang(l) { this.lang = l; localStorage.setItem('nj_lang', l); if (this.chart) this.drawChart(); },
         toggleK() { this.useK = !this.useK; localStorage.setItem('nj_k', this.useK ? '1' : '0'); if (this.chart) this.drawChart(); },
         toggleTheme() { this.dark = !this.dark; localStorage.setItem('nj_d', this.dark); this.syncThemeColor(); if (this.chart) this.drawChart(); },
+        setBead(b) { this.bead = b; localStorage.setItem('nj_bead', b); this.showAccents = false; },
         setAccent(a) { this.accent = a; localStorage.setItem('nj_accent', a); this.showAccents = false; this.syncThemeColor(); if (this.chart) this.drawChart(); },
         // Keep the browser chrome / PWA theme-color in step with the chosen accent.
         syncThemeColor() { this.$nextTick(() => { const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = getComputedStyle(document.body).getPropertyValue('--primary').trim(); }); },
@@ -483,6 +527,14 @@
           this.malas = d.malas; this.current = d.current;
           const beads = document.querySelectorAll('.bead');
           beads.forEach((b, i) => b.classList.toggle('active', i < this.current));
+          // Turn the mala one bead per count so the next bead sits at the top; big jumps (sync/reset) snap.
+          const hull = document.getElementById('beadsCircleHull');
+          if (hull) {
+            const angle = this.total * (360 / 108), prev = this._malaAngle;
+            hull.style.transition = prev === undefined || Math.abs(angle - prev) > 30 ? 'none' : '';
+            hull.style.transform = 'rotate(' + angle + 'deg)';
+            this._malaAngle = angle;
+          }
         },
 
         async api(action, body, qs = '') {
@@ -537,8 +589,13 @@
           const k = this.todayKey(); const prev = this.total;
           this.local.days[k] = Number(this.local.days[k] || 0) + n;
           this.local.dirty[k] = 1; this.saveLocal(); this.recompute();
-          if (navigator.vibrate) navigator.vibrate(40);
+          const done = window.NJUtil.crossedMala(prev, this.total);
+          if (navigator.vibrate) navigator.vibrate(done ? [80, 60, 160] : 40);
           this.animateTap();
+          if (done) {
+            const m = document.querySelector('.mala-canvas-space');
+            if (m) { m.classList.remove('mala-done'); void m.offsetWidth; m.classList.add('mala-done'); }
+          }
           this.maybeSyncOnMala(prev, this.total);
         },
         // Retrigger the ripple + number-pop on each count (remove/reflow/re-add).
@@ -570,7 +627,7 @@
           for (let i = 0; i < beadCount; i++) {
             const bead = document.createElement('div');
             bead.className = 'bead';
-            const radians = (i * (2 * Math.PI / beadCount)) - (Math.PI / 2);
+            const radians = -(i * (2 * Math.PI / beadCount)) - (Math.PI / 2);  // counter-clockwise layout so the clockwise turn brings the next bead to the top
             // Position via left/top so `transform` stays free for the active-bead scale.
             bead.style.left = 'calc(50% + ' + (Math.cos(radians) * radiusPct) + '%)';
             bead.style.top = 'calc(50% + ' + (Math.sin(radians) * radiusPct) + '%)';

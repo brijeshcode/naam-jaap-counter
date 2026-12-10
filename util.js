@@ -10,8 +10,8 @@ export function formatNumber(n, useK, lang = 'en') {
       if (a >= threshold) return (n / threshold).toFixed(1).replace(/\.0$/, '') + suffix;
     }
   }
-  // Full number: Indian digit grouping for Hindi (5,00,000), Western for English.
-  return new Intl.NumberFormat(lang === 'hi' ? 'en-IN' : 'en-US').format(n);
+  // Full number: Indian digit grouping (5,00,000) in both languages.
+  return new Intl.NumberFormat('en-IN').format(n);
 }
 export function deriveStats(total) {
   total = Number(total) || 0;
