@@ -24,4 +24,15 @@ assert.equal(crossedMala(50, 60), false);
 assert.equal(shouldSyncOnMala(107, 108, 120000), true);   // crossed + >100s
 assert.equal(shouldSyncOnMala(107, 108, 50000), false);   // crossed but <100s -> defer
 assert.equal(shouldSyncOnMala(60, 70, 999999), false);    // no cross
+import { dayDiff, requiredPerDay, heatGrid } from '../../util.js';
+assert.equal(dayDiff('2026-12-10', '2026-12-15'), 5);
+assert.equal(dayDiff('2026-12-10', '2026-12-09'), -1);
+assert.equal(requiredPerDay(1000, 400, 6), 100);   // ceil(600/6)
+assert.equal(requiredPerDay(1000, 1000, 3), 0);    // done
+assert.equal(requiredPerDay(1000, 400, 0), 0);     // no days left
+const g = heatGrid(2026, { '2026-01-01': 108, '2026-12-31': 500 });
+assert.equal(g.length, 53 * 7);
+assert.equal(g.filter(c => c.lv >= 0).length, 365);
+assert.equal(g.find(c => c.date === '2026-01-01').lv, 2);
+assert.equal(g.find(c => c.date === '2026-12-31').lv, 4);
 console.log('test_util OK');

@@ -161,6 +161,11 @@
             50% { box-shadow: 0 14px 44px color-mix(in srgb, var(--primary) 38%, transparent); }
         }
         .tap-btn .action-txt { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; opacity: 0.85; text-transform: uppercase; }
+        .mantra-bar { text-align: center; margin: 0 0 0.9rem; width: 100%; max-width: 420px; }
+        .mantra-select.mantra-title { font-size: 1.15rem; font-weight: 800; color: var(--primary); max-width: none; }
+        .mantra-row { display: flex; gap: 0.4rem; justify-content: center; align-items: center; }
+        .mantra-select { flex: 1; min-width: 0; max-width: 16rem; padding: 0.45rem 0.6rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-card); color: inherit; font: inherit; }
+        .mantra-btn { padding: 0.45rem 0.8rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-card); color: var(--primary); font: inherit; font-weight: 700; cursor: pointer; }
         .tap-btn .count-display { display: inline-block; font-size: clamp(2.6rem, 14vw, 4.5rem); font-weight: 900; line-height: 1.1; margin: 0.15rem 0; font-variant-numeric: tabular-nums; text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
         .tap-btn .count-display.pop { animation: countpop 0.3s ease-out; }
         @keyframes countpop { 0% { transform: scale(1); } 35% { transform: scale(1.2); } 100% { transform: scale(1); } }
@@ -172,7 +177,7 @@
         .sync-box { width: 100%; text-align: left; }
         .sync-box h3 { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.02em; }
         .input-row { display: flex; gap: 0.5rem; }
-        input[type="number"], input[type="text"], input[type="password"] {
+        input[type="number"], input[type="text"], input[type="password"], input[type="date"] {
             flex: 1; padding: 0.75rem 1rem; border-radius: 0.85rem; border: 1px solid var(--border);
             background-color: var(--bg-card); color: var(--text-main); outline: none; font-size: 0.95rem; transition: border-color 0.2s;
         }
@@ -211,6 +216,36 @@
             background: var(--bg-card); color: var(--text-muted); font-weight: 600; font-size: 0.8rem; cursor: pointer; outline: none;
         }
         .chart-types button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .pref-row { display: flex; gap: 0.4rem; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+        .pref-btn { flex: 1; padding: 0.4rem 0.5rem; border-radius: 0.6rem; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted); font: inherit; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+        .pref-btn.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .streak-pill { margin-top: 0.4rem; }
+        .goal-bar { height: 4px; margin-top: 0.7rem; border-radius: 999px; background: var(--border); overflow: hidden; }
+        .goal-bar i { display: block; height: 100%; background: var(--primary); transition: width 0.3s ease; }
+        @media (prefers-reduced-motion: reduce) { .goal-bar i { transition: none; } }
+        .goal-note { margin-top: 0.35rem; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
+        .sess-row { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-top: -0.25rem; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+        .sess-row b { color: var(--text-main); font-weight: 700; }
+        .goals summary { cursor: pointer; font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.02em; }
+        .goals[open] summary { margin-bottom: 0.6rem; }
+        .goal-form { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+        .goal-form input { min-width: 0; }
+        .goal-form label { display: flex; flex-direction: column; flex: 1; gap: 0.2rem; font-size: 0.72rem; font-weight: 600; color: var(--text-muted); }
+        .sank-stats { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 0.4rem; font-size: 0.74rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+        .sank-stats b { color: var(--text-main); }
+        .heat-title { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.02em; margin: 1.25rem 0 0.6rem; }
+        .heat-scroll { overflow-x: auto; padding-bottom: 0.25rem; }
+        .heat-grid { display: grid; grid-template-rows: repeat(7, 0.5rem); grid-auto-flow: column; grid-auto-columns: 0.5rem; gap: 0.14rem; width: max-content; }
+        .heat-cell { width: 0.5rem; height: 0.5rem; border-radius: 0.12rem; background: var(--border); }
+        .heat-cell.none { background: transparent; }
+        .heat-cell.l1 { background: var(--primary); opacity: 0.3; }
+        .heat-cell.l2 { background: var(--primary); opacity: 0.5; }
+        .heat-cell.l3 { background: var(--primary); opacity: 0.75; }
+        .heat-cell.l4 { background: var(--primary); }
+        .focus-ov { position: fixed; inset: 0; z-index: 100; background: #0d0a09; color: #8a7f77; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+        .focus-count { font-family: 'Fraunces', Georgia, serif; font-size: clamp(6rem, 42vw, 14rem); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+        .focus-sub { font-size: 0.95rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #5f5650; }
+        .focus-exit { position: absolute; top: 1rem; right: 1rem; padding: 0.45rem 0.9rem; border: 1px solid #3a322d; border-radius: 999px; background: #1c1714; color: #a3968e; font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
     </style>
 </head>
 <body x-data="app()" x-init="init()" :class="dark ? 'dark-mode' : ''" :data-accent="accent" :data-bead="bead">
@@ -291,6 +326,10 @@
                                             @click="setBead(b.id)" :title="t('bead_' + b.id)" :aria-label="t('bead_' + b.id)"></button>
                                 </template>
                             </div>
+                            <div class="pref-row">
+                                <button class="pref-btn" :class="sound ? 'on' : ''" data-testid="sound-toggle" @click="toggleSound()" x-text="t('sound')"></button>
+                                <button class="pref-btn" :class="wake ? 'on' : ''" data-testid="wake-toggle" @click="toggleWake()" x-text="t('keepAwake')"></button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -307,6 +346,23 @@
         </header>
 
         <main x-show="subview==='counter'">
+            <div class="mantra-bar">
+                <div class="mantra-row" x-show="!mantraMode">
+                    <select class="mantra-select mantra-title" data-testid="mantra-select" :value="mantraId" @change="switchMantra($event.target.value)" :aria-label="t('mantraName')">
+                        <template x-for="m in mantras" :key="m.id"><option :value="m.id" :selected="m.id === mantraId" x-text="m.name"></option></template>
+                    </select>
+                    <button class="mantra-btn" data-testid="mantra-edit" @click="newMantra = mantraName(); mantraMode = 'rename'" :title="t('editMantra')" :aria-label="t('editMantra')">&#9998;</button>
+                    <button class="mantra-btn" data-testid="mantra-add" @click="newMantra = ''; mantraMode = 'add'" :title="t('addMantra')" :aria-label="t('addMantra')">+</button>
+                    <button class="mantra-btn" data-testid="mantra-del" x-show="mantraId !== 1" @click="deleteMantra()" :title="t('deleteMantra')" :aria-label="t('deleteMantra')">&times;</button>
+                </div>
+                <div class="mantra-row" x-show="mantraMode">
+                    <input class="mantra-select" data-testid="mantra-new" maxlength="100" x-model="newMantra" :placeholder="t('mantraName')" @keydown.enter="saveMantra()" @keydown.escape="mantraMode = ''" />
+                    <button class="mantra-btn" data-testid="mantra-save" @click="saveMantra()" x-text="t('save')"></button>
+                    <button class="mantra-btn" @click="mantraMode = ''; newMantra = ''">&times;</button>
+                </div>
+                <div class="mala-pill streak-pill" x-show="streak > 0" data-testid="streak"><span>🔥</span><span><b x-text="streak"></b> <span x-text="t('streak')"></span></span></div>
+            </div>
+
             <div class="ledger">
                 <div class="ledger-cell today">
                     <div class="ledger-eyebrow">
@@ -322,6 +378,8 @@
                         </span>
                         <span><b data-testid="today-malas" x-text="fmt(todayMalas)"></b> <span x-text="t('malas')"></span></span>
                     </div>
+                    <div class="goal-bar" x-show="goal > 0"><i :style="'width:' + goalPct() + '%'"></i></div>
+                    <div class="goal-note" x-show="goal > 0" x-text="goalDone() ? t('goalDone') : fmt(todayMalas) + ' / ' + fmt(goal)"></div>
                 </div>
                 <div class="ledger-cell total">
                     <div class="ledger-eyebrow">
@@ -348,6 +406,13 @@
                     <span class="progress-badge" x-text="current + ' / 108'"></span>
                 </button>
             </div>
+            <div class="sess-row">
+                <span>⏱ <b data-testid="sess-time" x-text="sessTime()"></b></span>
+                <span><b x-text="sessRate()"></b> <span x-text="t('perMin')"></span></span>
+                <button class="hdr-btn" data-testid="focus-open" @click="enterFocus()" :title="t('focusMode')" :aria-label="t('focusMode')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg>
+                </button>
+            </div>
 
             <div class="card sync-box">
                 <h3 x-text="t('addPhysical')"></h3>
@@ -356,6 +421,37 @@
                     <button class="sync-btn" data-testid="add" @click="addManual()" x-text="t('addCount')"></button>
                 </div>
             </div>
+
+            <details class="card goals sync-box">
+                <summary x-text="t('goals')"></summary>
+                <label class="goal-form" style="display:flex;">
+                    <span x-text="t('goalMalas')"></span>
+                    <input type="number" min="0" inputmode="numeric" x-model.number="goal" @change="setGoal(goal)" data-testid="goal-input" />
+                </label>
+                <template x-if="sankalp">
+                    <div style="margin-top: 0.9rem;">
+                        <div style="font-size: 0.85rem; font-weight: 700;" x-text="fmt(sankalp.target) + ' · ' + sankalp.deadline"></div>
+                        <div class="goal-bar" style="margin-top: 0.4rem;"><i :style="'width:' + sankPct() + '%'"></i></div>
+                        <div class="sank-stats">
+                            <span><b x-text="fmt(total)"></b> / <span x-text="fmt(sankalp.target)"></span> (<span x-text="Math.floor(sankPct())"></span>%)</span>
+                            <span x-show="!sankExpired() && sankPerDay() > 0"><b x-text="fmt(sankPerDay())"></b> <span x-text="t('perDay')"></span></span>
+                            <span x-show="sankExpired()" x-text="t('expired')"></span>
+                            <span x-show="!sankExpired() && sankPerDay() === 0" x-text="t('sankDone')"></span>
+                        </div>
+                        <div class="sank-stats" x-show="!sankExpired()"><span><b x-text="sankDaysLeft()"></b> <span x-text="t('daysLeft')"></span></span></div>
+                        <button class="reset-link" style="margin-top: 0.5rem;" data-testid="sankalp-clear" @click="clearSankalp()" x-text="t('clearBtn')"></button>
+                    </div>
+                </template>
+                <template x-if="!sankalp">
+                    <div style="margin-top: 0.9rem;">
+                        <div class="goal-form" style="flex-direction: column;">
+                            <label><span x-text="t('sankTarget')"></span><input type="number" min="1" inputmode="numeric" x-model.number="sankDraft.target" data-testid="sankalp-target" /></label>
+                            <label><span x-text="t('deadline')"></span><input type="date" x-model="sankDraft.deadline" data-testid="sankalp-deadline" /></label>
+                        </div>
+                        <div class="action-link-bar" style="margin-top: 0.6rem;"><button class="sync-btn" data-testid="sankalp-set" @click="setSankalp()" x-text="t('setBtn') + ' · ' + t('sankalp')"></button></div>
+                    </div>
+                </template>
+            </details>
 
             <div class="action-link-bar">
                 <button class="reset-link" data-testid="reset" @click="resetToday()" x-text="t('resetToday')"></button>
@@ -408,8 +504,28 @@
                     <button data-testid="chart-newer" @click="pageChart(1)" :disabled="chartCursor===0">›</button>
                 </div>
                 <canvas id="njChart" height="240"></canvas>
+                <div class="heat-title" x-text="t('activity')"></div>
+                <div class="chart-controls">
+                    <button data-testid="heat-older" @click="pageHeat(-1)">‹</button>
+                    <span class="chart-range" data-testid="heat-year" x-text="heatYear"></span>
+                    <button data-testid="heat-newer" @click="pageHeat(1)" :disabled="heatYear >= curYear">›</button>
+                </div>
+                <div class="heat-scroll">
+                    <div class="heat-grid" data-testid="heatmap">
+                        <template x-for="(c, i) in heatCells" :key="i">
+                            <div class="heat-cell" :class="c.lv < 0 ? 'none' : (c.lv ? 'l' + c.lv : '')" :title="c.date ? c.date + ' · ' + fmt(c.count) : ''"></div>
+                        </template>
+                    </div>
+                </div>
             </div>
         </section>
+
+        <div class="focus-ov" x-show="focusOn" x-cloak data-testid="focus" @click="bump(1)" @keydown.escape.window="exitFocus()">
+            <button class="focus-exit" data-testid="focus-exit" @click.stop="exitFocus()" x-text="t('exit')"></button>
+            <div class="focus-sub" x-text="mantraName()"></div>
+            <div class="focus-count" x-text="current"></div>
+            <div class="focus-sub"><span x-text="fmt(malas)"></span> <span x-text="t('malas')"></span></div>
+        </div>
 
         <nav class="bottom-nav">
             <button :class="subview==='counter' ? 'active' : ''" data-testid="nav-counter" @click="subview='counter'">
@@ -449,6 +565,7 @@
         ctx.restore();
       }
     };
+    let audioCtx = null, wakeSentinel = null;
     function app() {
       return {
         view: 'auth', authMode: 'login', subview: 'counter',
@@ -473,9 +590,14 @@
         username: '', password: '', authError: '',
         manualVal: '',
         local: { days: {}, dirty: {} },
+        mantraId: Number(localStorage.getItem('nj_mantra')) || 1, mantras: [{ id: 1, name: 'Default' }], streak: 0, newMantra: '', mantraMode: '',
         total: 0, today: 0, todayMalas: 0, current: 0, malas: 0,
         lastSync: 0, syncMsg: '', _syncStarted: false,
         canInstall: false, deferredPrompt: null,
+        goal: 0, sankalp: null, sankDraft: { target: '', deadline: '' },
+        sound: localStorage.getItem('nj_sound') === '1', wake: localStorage.getItem('nj_wake') !== '0',
+        focusOn: false, clock: Date.now(), sessStart: 0, sessLast: 0, sessCount: 0,
+        curYear: new Date().getFullYear(), heatYear: new Date().getFullYear(), heatCells: [],
 
         async install() {
           if (!this.deferredPrompt) return;
@@ -511,13 +633,26 @@
           window.addEventListener('appinstalled', () => { this.canInstall = false; this.deferredPrompt = null; });
           this.syncThemeColor();
           this.loadLocal();
-          if (this.token) { this.view = 'app'; this.recompute(); this.pull().then(() => this.sync()).catch(() => {}); this.startSync(); }
+          setInterval(() => this.clock = Date.now(), 1000);
+          document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') this.wakeOn(); });
+          document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && this.focusOn) this.exitFocus(); });
+          window.addEventListener('popstate', () => { if (this.focusOn) this.exitFocus(); });
+          if (this.token) { this.view = 'app'; this.recompute(); this.loadMantras(); this.pull().then(() => this.sync()).catch(() => {}); this.startSync(); this.wakeOn(); }
           else { this.recompute(); }
         },
 
         todayKey() { return new Date().toISOString().slice(0, 10); },
-        loadLocal() { try { this.local = JSON.parse(localStorage.getItem('nj_local')) || { days: {}, dirty: {} }; } catch (e) {} },
-        saveLocal() { localStorage.setItem('nj_local', JSON.stringify(this.local)); },
+        loadLocal() {
+          try {
+            const old = localStorage.getItem('nj_local');   // one-time migration to per-mantra keys
+            if (old !== null) { if (localStorage.getItem('nj_local_1') === null) localStorage.setItem('nj_local_1', old); localStorage.removeItem('nj_local'); }
+            this.local = JSON.parse(localStorage.getItem('nj_local_' + this.mantraId)) || { days: {}, dirty: {} };
+            this.local.days = Object.assign({}, this.local.days); this.local.dirty = Object.assign({}, this.local.dirty);
+          } catch (e) { this.local = { days: {}, dirty: {} }; }
+          this.goal = Number(localStorage.getItem('nj_goal_' + this.mantraId)) || 0;
+          try { this.sankalp = JSON.parse(localStorage.getItem('nj_sankalp_' + this.mantraId)); } catch (e) { this.sankalp = null; }
+        },
+        saveLocal() { localStorage.setItem('nj_local_' + this.mantraId, JSON.stringify(this.local)); },
 
         recompute() {
           this.total = Number(this.local.base || 0) + Object.values(this.local.days).reduce((a, b) => a + Number(b), 0);
@@ -564,17 +699,18 @@
         },
         afterLogin(data) {
           this.token = data.token; localStorage.setItem('nj_token', this.token);
-          this.local = { days: {}, dirty: {} }; this.saveLocal();
+          for (const k of Object.keys(localStorage)) if (k.startsWith('nj_local_')) localStorage.removeItem(k);
+          this.mantraId = 1; localStorage.setItem('nj_mantra', 1); this.local = { days: {}, dirty: {} }; this.streak = 0; this.saveLocal();
           this.username = ''; this.password = ''; this.authError = '';
           this.view = 'app'; this.syncMsg = '';
-          this.recompute(); this.pull().catch(() => {}); this.startSync();
+          this.recompute(); this.loadMantras(); this.pull().catch(() => {}); this.startSync(); this.wakeOn();
         },
 
         async pull() {
-          const { status, data } = await this.api('pull', { token: this.token });
+          const { status, data } = await this.api('pull', { token: this.token, mantra: this.mantraId });
           if (status === 409) return this.forceLogout();
           if (status === 0 || !data) return;             // offline: keep local
-          const days = data.days || {};
+          const days = Object.assign({}, data.days);   // PHP sends [] for no days; an array drops date keys on save
           // pull only returns recent days; keep the older history as a fixed base.
           this.local.base = Number(data.total || 0) - Object.values(days).reduce((a, b) => a + Number(b), 0);
           // Keep unsynced local counts (e.g. manual adds before a refresh); they stay dirty until pushed.
@@ -582,14 +718,18 @@
           for (const k of Object.keys(this.local.dirty || {})) {
             if (Number(this.local.days[k] || 0) > Number(days[k] || 0)) { days[k] = Number(this.local.days[k]); dirty[k] = 1; }
           }
+          this.streak = Number(data.streak || 0);
           this.local.days = days; this.local.dirty = dirty; this.saveLocal(); this.recompute();
         },
 
         bump(n) {
-          const k = this.todayKey(); const prev = this.total;
+          const k = this.todayKey(); const prev = this.total, now = Date.now();
+          if (!this.sessStart || now - this.sessLast > 300000) { this.sessStart = now; this.sessCount = 0; }
+          this.sessCount += n; this.sessLast = now;
           this.local.days[k] = Number(this.local.days[k] || 0) + n;
           this.local.dirty[k] = 1; this.saveLocal(); this.recompute();
           const done = window.NJUtil.crossedMala(prev, this.total);
+          if (this.sound) this.chime(done ? 'bell' : 'tick');
           if (navigator.vibrate) navigator.vibrate(done ? [80, 60, 160] : 40);
           this.animateTap();
           if (done) {
@@ -611,12 +751,12 @@
           if (!confirm(this.t('resetConfirm'))) return;
           const k = this.todayKey();
           this.local.days[k] = 0; delete this.local.dirty[k]; this.saveLocal(); this.recompute();
-          await this.api('reset_day', { token: this.token, day: k });
+          await this.api('reset_day', { token: this.token, day: k, mantra: this.mantraId });
         },
 
         async logout() { await this.api('logout', { token: this.token }); this.forceLogout(); },
         forceLogout() {
-          localStorage.removeItem('nj_token'); this.token = ''; this.view = 'auth';
+          localStorage.removeItem('nj_token'); this.token = ''; this.view = 'auth'; this.wakeOff(); this.exitFocus();
           this.authMode = 'login'; this.syncMsg = this.t('loggedElsewhere');
         },
 
@@ -636,12 +776,57 @@
           this.recompute();
         },
 
+        // ---- Mantras ----
+        mantraName() { const m = this.mantras.find(x => x.id === this.mantraId); return m ? m.name : ''; },
+        async loadMantras() {
+          const { data } = await this.api('mantras', { token: this.token });
+          if (!data || !data.mantras) return;
+          this.mantras = data.mantras;
+          if (!this.mantras.some(m => m.id === this.mantraId)) await this.switchMantra(1);
+        },
+        async switchMantra(id) {
+          id = Number(id);
+          if (id === this.mantraId) return;
+          await this.sync();
+          this.mantraId = id; localStorage.setItem('nj_mantra', id);
+          this.streak = 0; this.loadLocal(); this.recompute();
+          if (this.subview === 'history') { this.drawChart(); this.loadHeat(); }
+          await this.pull();
+        },
+        async addMantra() {
+          const name = this.newMantra.trim();
+          if (!name) return;
+          const { data } = await this.api('add_mantra', { token: this.token, name });
+          if (!data || !data.ok) return;
+          this.mantras.push({ id: data.id, name: data.name });
+          this.newMantra = ''; this.mantraMode = '';
+          await this.switchMantra(data.id);
+        },
+        saveMantra() { return this.mantraMode === 'rename' ? this.renameMantra() : this.addMantra(); },
+        async renameMantra() {
+          const name = this.newMantra.trim();
+          if (!name) return;
+          const { data } = await this.api('rename_mantra', { token: this.token, mantra: this.mantraId, name });
+          if (!data || !data.ok) return;
+          const m = this.mantras.find(x => x.id === this.mantraId); if (m) m.name = data.name;
+          this.newMantra = ''; this.mantraMode = '';
+        },
+        async deleteMantra() {
+          if (this.mantraId === 1 || !confirm(this.t('deleteMantraConfirm'))) return;
+          const id = this.mantraId;
+          const { data } = await this.api('delete_mantra', { token: this.token, mantra: id });
+          if (!data || !data.ok) return;
+          localStorage.removeItem('nj_local_' + id); localStorage.removeItem('nj_goal_' + id); localStorage.removeItem('nj_sankalp_' + id);
+          this.mantras = this.mantras.filter(m => m.id !== id);
+          this.local = { days: {}, dirty: {} }; this.mantraId = 0; await this.switchMantra(1);
+        },
+
         // ---- Sync engine ----
         async sync() {
           if (!navigator.onLine || !this.token) return;
           const payload = window.NJUtil.dirtyPayload(this.local.days, this.local.dirty);
           if (Object.keys(payload).length === 0) return;
-          const { status, data } = await this.api('push', { token: this.token, days: payload });
+          const { status, data } = await this.api('push', { token: this.token, days: payload, mantra: this.mantraId });
           if (status === 409) return this.forceLogout();
           if (status === 0 || !data) { this.syncMsg = this.t('notSynced'); return; }
           if (data.ok) {
@@ -666,7 +851,7 @@
               const p = window.NJUtil.dirtyPayload(this.local.days, this.local.dirty);
               if (Object.keys(p).length && navigator.sendBeacon) {
                 navigator.sendBeacon('api.php?action=push',
-                  new Blob([JSON.stringify({ token: this.token, days: p })], { type: 'application/json' }));
+                  new Blob([JSON.stringify({ token: this.token, days: p, mantra: this.mantraId })], { type: 'application/json' }));
               }
             }
           });
@@ -674,11 +859,77 @@
         async refresh() { await this.sync(); await this.pull(); },
 
         // ---- History / charts ----
-        openHistory() { this.subview = 'history'; this.chartCursor = 0; this.drawChart(); },
+        openHistory() { this.subview = 'history'; this.chartCursor = 0; this.heatYear = this.curYear; this.drawChart(); this.loadHeat(); },
+        async loadHeat() {
+          const { status, data } = await this.api('heatmap', { token: this.token, mantra: this.mantraId, year: this.heatYear });
+          if (status === 409) return this.forceLogout();
+          this.heatCells = window.NJUtil.heatGrid(this.heatYear, data || {});
+        },
+        pageHeat(d) { this.heatYear = Math.min(this.curYear, this.heatYear + d); this.loadHeat(); },
+
+        // ---- Goals / sankalp (per mantra) ----
+        setGoal(v) { this.goal = Math.max(0, parseInt(v) || 0); localStorage.setItem('nj_goal_' + this.mantraId, this.goal); },
+        goalPct() { return this.goal > 0 ? Math.min(100, this.todayMalas / this.goal * 100) : 0; },
+        goalDone() { return this.goal > 0 && this.todayMalas >= this.goal; },
+        setSankalp() {
+          const target = parseInt(this.sankDraft.target);
+          if (!target || target < 1 || !this.sankDraft.deadline) return;
+          this.sankalp = { target, deadline: this.sankDraft.deadline };
+          localStorage.setItem('nj_sankalp_' + this.mantraId, JSON.stringify(this.sankalp));
+          this.sankDraft = { target: '', deadline: '' };
+        },
+        clearSankalp() { this.sankalp = null; localStorage.removeItem('nj_sankalp_' + this.mantraId); },
+        sankDiff() { return window.NJUtil.dayDiff(this.todayKey(), this.sankalp.deadline); },
+        sankExpired() { return !!this.sankalp && this.sankDiff() < 0; },
+        sankDaysLeft() { return Math.max(1, this.sankDiff() + 1); },
+        sankPct() { return this.sankalp ? Math.min(100, this.total / this.sankalp.target * 100) : 0; },
+        sankPerDay() { return this.sankalp && !this.sankExpired() ? window.NJUtil.requiredPerDay(this.sankalp.target, this.total, this.sankDaysLeft()) : 0; },
+
+        // ---- Sound / wake lock ----
+        toggleSound() { this.sound = !this.sound; localStorage.setItem('nj_sound', this.sound ? '1' : '0'); },
+        chime(kind) {
+          try {
+            audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            window.NJUtil.chime(audioCtx, kind);
+          } catch (e) {}
+        },
+        toggleWake() { this.wake = !this.wake; localStorage.setItem('nj_wake', this.wake ? '1' : '0'); this.wake ? this.wakeOn() : this.wakeOff(); },
+        async wakeOn() {
+          if (!this.wake || wakeSentinel || this.view !== 'app' || !('wakeLock' in navigator)) return;
+          try {
+            wakeSentinel = await navigator.wakeLock.request('screen');
+            wakeSentinel.addEventListener('release', () => { wakeSentinel = null; });
+          } catch (e) {}
+        },
+        wakeOff() { if (wakeSentinel) wakeSentinel.release().catch(() => {}); wakeSentinel = null; },
+
+        // ---- Session timer (resets after 5 min idle) ----
+        sessActive() { return this.sessStart > 0 && this.clock - this.sessLast <= 300000; },
+        sessTime() {
+          const s = this.sessActive() ? Math.floor((this.clock - this.sessStart) / 1000) : 0;
+          return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+        },
+        sessRate() {
+          const ms = this.sessActive() ? this.clock - this.sessStart : 0;
+          return ms < 10000 ? '—' : this.fmt(Math.round(this.sessCount / (ms / 60000)));
+        },
+
+        // ---- Focus mode ----
+        enterFocus() {
+          this.focusOn = true; history.pushState({ nj: 'focus' }, '');
+          Promise.resolve(document.documentElement.requestFullscreen?.()).catch(() => {});
+        },
+        exitFocus() {
+          if (!this.focusOn) return;
+          this.focusOn = false;
+          if (document.fullscreenElement) Promise.resolve(document.exitFullscreen?.()).catch(() => {});
+          if (history.state && history.state.nj === 'focus') history.back();
+        },
         setChartType(t) { this.chartType = t; this.chartCursor = 0; this.drawChart(); },
         pageChart(d) { this.chartCursor = Math.max(0, this.chartCursor - d); this.drawChart(); },
         async drawChart() {
-          const { status, data } = await this.api('chart', { token: this.token },
+          const { status, data } = await this.api('chart', { token: this.token, mantra: this.mantraId },
             '&type=' + this.chartType + '&cursor=' + this.chartCursor);
           if (status === 409) return this.forceLogout();
           if (!data || !data.labels) return;
