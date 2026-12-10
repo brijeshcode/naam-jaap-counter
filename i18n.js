@@ -1,6 +1,6 @@
 const I18N = {
   en: {
-    appTitle:'Naam Jaap Counter', mantraName:'Mantra name', addMantra:'Add mantra', editMantra:'Rename mantra', save:'Save', deleteMantra:'Delete mantra', deleteMantraConfirm:'Delete this mantra and all its counts? This cannot be undone.', streak:'Day streak', tapToCount:'Tap to Count', totalJaap:'Total Jaap',
+    appTitle:'Naam Jaap Counter', mantraName:'Mantra name', addMantra:'Add mantra', editMantra:'Rename mantra', save:'Save', saveFailed:'Could not save. Check your internet and try again.', deleteMantra:'Delete mantra', deleteMantraConfirm:'Delete this mantra and all its counts? This cannot be undone.', streak:'Day streak', tapToCount:'Tap to Count', totalJaap:'Total Jaap',
     totalMalas:'Total Malas', todayJaap:"Today's Jaap", todayMalas:"Today's Malas",
     addPhysical:'Add Physical Counter/Mala Counts', addCount:'Add Count',
     resetToday:"Reset Today's Count", resetConfirm:"Reset today's count to zero? This cannot be undone.",
@@ -17,7 +17,7 @@ const I18N = {
     setBtn:'Set', clearBtn:'Clear', daysLeft:'days left', perDay:'per day', sankDone:'Sankalp complete', expired:'Expired'
   },
   hi: {
-    appTitle:'नाम जाप काउंटर', mantraName:'मंत्र का नाम', addMantra:'मंत्र जोड़ें', editMantra:'मंत्र का नाम बदलें', save:'सहेजें', deleteMantra:'मंत्र हटाएं', deleteMantraConfirm:'यह मंत्र और इसकी सारी गिनती हटा दें? यह पूर्ववत नहीं होगा।', streak:'दिनों की लड़ी', tapToCount:'गिनने के लिए टैप करें', totalJaap:'कुल जाप',
+    appTitle:'नाम जाप काउंटर', mantraName:'मंत्र का नाम', addMantra:'मंत्र जोड़ें', editMantra:'मंत्र का नाम बदलें', save:'सहेजें', saveFailed:'सहेजा नहीं जा सका। इंटरनेट जांचें और फिर से प्रयास करें।', deleteMantra:'मंत्र हटाएं', deleteMantraConfirm:'यह मंत्र और इसकी सारी गिनती हटा दें? यह पूर्ववत नहीं होगा।', streak:'दिनों की लड़ी', tapToCount:'गिनने के लिए टैप करें', totalJaap:'कुल जाप',
     totalMalas:'कुल माला', todayJaap:'आज का जाप', todayMalas:'आज की माला',
     addPhysical:'भौतिक काउंटर/माला गिनती जोड़ें', addCount:'गिनती जोड़ें',
     resetToday:'आज की गिनती रीसेट करें', resetConfirm:'आज की गिनती शून्य कर दें? यह पूर्ववत नहीं होगा।',

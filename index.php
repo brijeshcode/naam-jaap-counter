@@ -797,7 +797,7 @@
           const name = this.newMantra.trim();
           if (!name) return;
           const { data } = await this.api('add_mantra', { token: this.token, name });
-          if (!data || !data.ok) return;
+          if (!data || !data.ok) return alert(this.t('saveFailed'));
           this.mantras.push({ id: data.id, name: data.name });
           this.newMantra = ''; this.mantraMode = '';
           await this.switchMantra(data.id);
@@ -807,7 +807,7 @@
           const name = this.newMantra.trim();
           if (!name) return;
           const { data } = await this.api('rename_mantra', { token: this.token, mantra: this.mantraId, name });
-          if (!data || !data.ok) return;
+          if (!data || !data.ok) return alert(this.t('saveFailed'));
           const m = this.mantras.find(x => x.id === this.mantraId); if (m) m.name = data.name;
           this.newMantra = ''; this.mantraMode = '';
         },

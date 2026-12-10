@@ -1,4 +1,4 @@
-const CACHE = 'nj-v3';
+const CACHE = 'nj-v4';
 const LOCAL = ['index.php', 'util.js', 'i18n.js'];   // same-origin: must cache
 const CDN = [
   'https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js',
@@ -7,7 +7,7 @@ const CDN = [
 ];
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(CACHE);
-  await c.addAll(LOCAL);                              // atomic, reliable
+  await c.addAll(LOCAL.map(u => new Request(u, { cache: 'no-cache' })));   // atomic; bypass stale HTTP cache
   await Promise.allSettled(CDN.map(u => c.add(u)));   // best-effort; never fails install
   await self.skipWaiting();
 })()));
@@ -26,7 +26,8 @@ self.addEventListener('fetch', e => {
       if (cached) return cached;
     }
     try {
-      const res = await fetch(e.request);
+      // no-cache: revalidate with the server so the browser's HTTP cache never serves an old file.
+      const res = await fetch(e.request, url.origin === location.origin && e.request.mode !== 'navigate' ? { cache: 'no-cache' } : undefined);
       if (res && res.status === 200) {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(e.request, copy));
