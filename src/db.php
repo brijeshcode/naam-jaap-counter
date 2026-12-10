@@ -43,6 +43,19 @@ function db(): PDO {
     ]);
     return $pdo;
 }
+// Apply schema.sql (idempotent) whenever its contents change, so deploys need no manual DB step.
+function ensure_schema(PDO $db): void {
+    $sql = file_get_contents(__DIR__ . '/../schema.sql');
+    $hash = md5($sql);
+    try { $cur = $db->query("SELECT v FROM nj_meta WHERE k='schema'")->fetchColumn(); } catch (PDOException $e) { $cur = false; }
+    if ($cur === $hash) return;
+    try {
+        $db->exec($sql);
+        $db->prepare("REPLACE INTO nj_meta (k,v) VALUES ('schema',?)")->execute([$hash]);
+    } catch (PDOException $e) {
+        error_log('ensure_schema: ' . $e->getMessage());   // e.g. a concurrent run; retried next request
+    }
+}
 function new_token(): string { return bin2hex(random_bytes(32)); }
 function user_id_for_token(PDO $db, string $token): ?int {
     if ($token === '') return null;

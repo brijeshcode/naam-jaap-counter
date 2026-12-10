@@ -38,3 +38,9 @@ CREATE TABLE IF NOT EXISTS daily_counts (
   FOREIGN KEY (user_id)   REFERENCES users(id)   ON DELETE CASCADE,
   FOREIGN KEY (mantra_id) REFERENCES mantras(id)
 );
+
+-- Tracks which schema.sql version has been applied (see ensure_schema()).
+CREATE TABLE IF NOT EXISTS nj_meta (
+  k VARCHAR(32) PRIMARY KEY,
+  v VARCHAR(64) NOT NULL
+);

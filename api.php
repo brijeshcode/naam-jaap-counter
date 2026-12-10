@@ -4,6 +4,7 @@ require_once __DIR__ . '/vendor/autoload.php';
 if (!headers_sent()) header('Content-Type: application/json');
 
 $db = db();
+ensure_schema($db);
 $action = $_GET['action'] ?? '';
 $b = req_body();
 
