@@ -1,4 +1,4 @@
-const CACHE = 'nj-v2';
+const CACHE = 'nj-v3';
 const LOCAL = ['index.php', 'util.js', 'i18n.js'];   // same-origin: must cache
 const CDN = [
   'https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js',
@@ -20,8 +20,11 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.pathname.endsWith('api.php')) return;  // never cache API
   e.respondWith((async () => {
-    const cached = await caches.match(e.request);
-    if (cached) return cached;
+    // Same-origin: network-first so deploys show up; CDN: cache-first.
+    if (url.origin !== location.origin) {
+      const cached = await caches.match(e.request);
+      if (cached) return cached;
+    }
     try {
       const res = await fetch(e.request);
       if (res && res.status === 200) {
@@ -30,7 +33,7 @@ self.addEventListener('fetch', e => {
       }
       return res;
     } catch (err) {
-      return cached || Response.error();
+      return (await caches.match(e.request)) || Response.error();
     }
   })());
 });

@@ -390,7 +390,11 @@
     </template>
 
     <script>
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js');
+        // Reload once when a new service worker takes over, so updates appear immediately.
+        if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => location.reload());
+    }
     // Capture the install prompt before Alpine boots (it can fire early), so the button can offer it.
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__njInstallPrompt = e; });
     // Draw each bar's value above it (formatted + theme-aware colour via plugin options).
@@ -463,7 +467,7 @@
           window.addEventListener('appinstalled', () => { this.canInstall = false; this.deferredPrompt = null; });
           this.syncThemeColor();
           this.loadLocal();
-          if (this.token) { this.view = 'app'; this.recompute(); this.pull().catch(() => {}); this.startSync(); }
+          if (this.token) { this.view = 'app'; this.recompute(); this.pull().then(() => this.sync()).catch(() => {}); this.startSync(); }
           else { this.recompute(); }
         },
 
@@ -472,7 +476,7 @@
         saveLocal() { localStorage.setItem('nj_local', JSON.stringify(this.local)); },
 
         recompute() {
-          this.total = Object.values(this.local.days).reduce((a, b) => a + Number(b), 0);
+          this.total = Number(this.local.base || 0) + Object.values(this.local.days).reduce((a, b) => a + Number(b), 0);
           this.today = Number(this.local.days[this.todayKey()] || 0);
           this.todayMalas = Math.floor(this.today / 108);
           const d = window.NJUtil.deriveStats(this.total);
@@ -518,7 +522,15 @@
           const { status, data } = await this.api('pull', { token: this.token });
           if (status === 409) return this.forceLogout();
           if (status === 0 || !data) return;             // offline: keep local
-          this.local.days = data.days || {}; this.local.dirty = {}; this.saveLocal(); this.recompute();
+          const days = data.days || {};
+          // pull only returns recent days; keep the older history as a fixed base.
+          this.local.base = Number(data.total || 0) - Object.values(days).reduce((a, b) => a + Number(b), 0);
+          // Keep unsynced local counts (e.g. manual adds before a refresh); they stay dirty until pushed.
+          const dirty = {};
+          for (const k of Object.keys(this.local.dirty || {})) {
+            if (Number(this.local.days[k] || 0) > Number(days[k] || 0)) { days[k] = Number(this.local.days[k]); dirty[k] = 1; }
+          }
+          this.local.days = days; this.local.dirty = dirty; this.saveLocal(); this.recompute();
         },
 
         bump(n) {
@@ -536,7 +548,7 @@
           if (num) { num.classList.remove('pop'); void num.offsetWidth; num.classList.add('pop'); }
         },
         tap() { this.bump(1); },
-        addManual() { const v = parseInt(this.manualVal); if (!v || v <= 0) return; this.manualVal = ''; this.bump(v); },
+        addManual() { const v = parseInt(this.manualVal); if (!v || v <= 0) return; this.manualVal = ''; this.bump(v); this.sync(); },
 
         async resetToday() {
           if (!confirm(this.t('resetConfirm'))) return;
